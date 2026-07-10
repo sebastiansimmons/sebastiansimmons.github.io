@@ -3,7 +3,7 @@ title: 'Making This Website'
 description: 'How I made a lightweight personal website and deployed it.'
 pubDate: '2024-02-02'
 heroImage: '/first_post/finished_mvp.jpg'
-draft: False
+draft: false
 ---
 
 While searching for a job fresh out of college in 2020, I learned just enough to hack together a basic website using React and many tutorials to make it look acceptable. At the time, it was a good project for me to learn some very basic web dev and build something to help with my job search.

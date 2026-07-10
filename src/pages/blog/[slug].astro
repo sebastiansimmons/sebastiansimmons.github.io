@@ -1,0 +1,28 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	const now = new Date().valueOf();
+	return posts
+		.filter((post) => post.data.draft?.valueOf() != true && new Date(post.data.pubDate).valueOf() <= now)
+		.map((post) => ({ params: { slug: post.id.replace(/\.(md|mdx)$/, '') } }));
+}
+
+type Props = CollectionEntry<'blog'>;
+
+const { slug } = Astro.params;
+const posts = await getCollection('blog');
+const post = posts.find((entry) => entry.id.replace(/\.(md|mdx)$/, '') === slug);
+
+if (!post) {
+	throw new Error(`Blog post not found: ${slug}`);
+}
+
+const { Content } = await render(post);
+---
+
+<BlogPost {...post.data}>
+	<Content />
+</BlogPost>
